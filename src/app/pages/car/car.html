@@ -1,0 +1,73 @@
+<h1 class="h1">Car List</h1>
+
+<!-- Car Card start -->
+<div class="row">
+    @for (car of cars; track $index) {
+    <div class="col-md-3 col-sm-12">
+        <div class="card" style="width: 18rem; margin-top: 5px;">
+            <img src="{{car.carPicture}}" class="card-img-top" alt="img">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">ID: {{car.carID}}</li>
+                <li class="list-group-item">Model: {{car.carModel}}</li>
+                <li class="list-group-item">Price: {{car.price}}</li>
+                <li class="list-group-item">Status: {{car.status}}</li>
+            </ul>
+            <div class="card-body">
+                <button type="button" class="btn btn-primary" style="margin-right: 5px;" (click)="selectCar(car)">Select</button>
+                <button type="button" class="btn btn-danger" (click)="delete(car)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+
+<!-- Car Card end -->
+
+<!-- Car From start -->
+ <h1 class="h1">Car FROM</h1>
+ <form [formGroup]="carForm" (ngSubmit)="onSubmit()">
+<div class="card" style="width: 50rem; margin-top: 5px; margin-left: 5px;">
+    <div class="mb-3 d-flex align-items-center" style="margin-top: 5px; margin-left: 5px;">
+        <label for="carID" class="me-2 mb-0">ID:</label>
+        <input type="text" class="form-control" id="carID" formControlName="carIdFormControl" placeholder="Enter Car ID" style="max-width:750px" [class.is-invalid]="isInvalid('carIdFormControl')">
+        <div class="invalid-feedback">
+            กรุณาใส่ข้อมูลเป็นตัวเลขเท่านั้น
+        </div>
+    </div>
+    <div class="mb-3 d-flex align-items-center" style="margin-left: 5px;">
+        <label for="carModel" class="me-2 mb-0">Model:</label>
+        <input type="text" class="form-control" id="carModel" formControlName="carModelFormControl" placeholder="Enter Car NAME" style="max-width:720px" [class.is-invalid]="isInvalid('carModelFormControl')">
+        <div class="invalid-feedback">
+            @if (carForm.get('carModelFormControl')?.errors?.['required']) {
+                กรุณาใส่ข้อมูล
+            }
+            @if (carForm.get('carModelFormControl')?.errors?.['minlength']) {
+                กรุณาใส่ข้อมูล 5 ตัวขึ้นไป
+            }
+        </div>
+    </div>
+    <div class="mb-3 d-flex align-items-center" style="margin-left: 5px;">
+        <label for="price" class="me-2 mb-0">Price:</label>
+        <input type="text" class="form-control" id="price" formControlName="priceFormControl" placeholder="Enter Price" style="max-width:720px" [class.is-invalid]="isInvalid('priceFormControl')">
+        <div class="invalid-feedback">
+            กรุณาใส่ข้อมูล
+        </div>
+    </div>
+    <div class="mb-3 d-flex align-items-center" style="margin-left: 5px;">
+        <label for="status" class="me-2 mb-0">Status:</label>
+        <input type="text" class="form-control" id="status" formControlName="statusFormControl" placeholder="Enter Status" style="max-width:720px" [class.is-invalid]="isInvalid('statusFormControl')">
+        <div class="invalid-feedback">
+            กรุณาใส่ข้อมูล
+        </div>
+    </div>
+    <div class="mb-3 d-flex align-items-center" style="margin-left: 5px;">
+        <label for="carPicture" class="me-2 mb-0">Picture:</label>
+        <input type="text" class="form-control" id="carPicture" formControlName="carPictureFormControl" placeholder="Enter Car Picture:URL" style="max-width:715px" [class.is-invalid]="isInvalid('carPictureFormControl')">
+        <div class="invalid-feedback">
+            กรุณาใส่ข้อมูล
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="carForm.invalid" style="width: 100px; margin: 5px;"><i class="fa fa-floppy-o" aria-hidden="true" style="padding-right: 5px;"></i>Save</button>
+</div>
+</form>
+<!-- Car From end -->
